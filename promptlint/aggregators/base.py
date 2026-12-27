@@ -1,9 +1,10 @@
 from __future__ import annotations
 
 from abc import ABC, abstractmethod
-from typing import Sequence
+from typing import TYPE_CHECKING, Sequence
 
-from promptlint.core.types import AggregateScore, Measure, Prompt
+if TYPE_CHECKING:
+    from promptlint.core.types import AggregateScore, Measure, Prompt
 
 
 class Aggregator(ABC):
