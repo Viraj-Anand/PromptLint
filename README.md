@@ -136,7 +136,7 @@ We believe in reliable tools. Run the test suite (Unit & Integration) to verify 
 
 ```bash
 # Install test dependencies generally implied
-python -m unittest discover tests
+python -m unittest discover -s tests
 ```
 
 ## License

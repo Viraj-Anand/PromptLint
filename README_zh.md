@@ -135,7 +135,7 @@ PromptLint 关注结构和语义的鲁棒性，而不仅仅是“事实是否正
 
 ```bash
 # 确保安装了测试依赖
-python -m unittest discover tests
+python -m unittest discover -s tests
 ```
 
 ## 许可证 (License)
