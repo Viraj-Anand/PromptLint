@@ -112,4 +112,11 @@ Constraint rule types:
 - `regex`: regex must match at least once
 - `json`: must be valid JSON (`expect: object|array`)
 - `length`: length check (`unit: chars|words|lines`)
-- `contains` / `not_contains`: substring checks
+- `contains` / `not_contains`: substring checks. Provide either `term` or `terms`:
+  - `term: apple` — a single string (shorthand).
+  - `terms: apple` — a scalar string, treated as one term (not split into characters).
+  - `terms: [apple, pear]` — a list of strings; `contains` passes if any term is found,
+    `not_contains` passes only if none are found.
+
+  Empty or null terms are ignored. Matching is case-sensitive and works for any
+  language, e.g. `terms: 咖啡` matches `咖啡` but not `咖喱`.

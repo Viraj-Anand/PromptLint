@@ -132,8 +132,11 @@ def _rule_length(text: str, rules: Dict[str, Any]) -> ConstraintResult:
 def _rule_contains(text: str, rules: Dict[str, Any], negate: bool) -> ConstraintResult:
     terms = rules.get("terms")
     if not terms:
-        term = rules.get("term")
-        terms = [term] if term else []
+        terms = rules.get("term")
+    if isinstance(terms, str):
+        terms = [terms]
+    elif not terms:
+        terms = []
     matches = [term for term in terms if term and term in text]
     passed = bool(matches)
     if negate:
